@@ -1,0 +1,10 @@
+{
+  "name": "prestige150third",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prestige Sector 150 Noida landing page (static HTML/CSS/JS, no build step)",
+  "scripts": {
+    "build": "echo \"Static site - no build step needed\"",
+    "start": "npx serve ."
+  }
+}
