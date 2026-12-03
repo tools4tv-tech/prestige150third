@@ -14,17 +14,18 @@ window.SITE_CONFIG = {
 
   lead: {
     /**
-     * POST endpoint for enquiries. Leave '' until a backend is live.
-     * NEVER put CRM API keys here — point this at your own serverless
-     * proxy (see netlify/functions/lead.js), e.g. '/.netlify/functions/lead'.
+     * AWS API Gateway → Lambda → Privyr
+     * Privyr webhook URL remains secure in Lambda environment variables.
      */
-    endpoint: '',
+    endpoint: 'https://njvghulxh3.execute-api.ap-southeast-2.amazonaws.com/lead',
     timeoutMs: 15000,
-    // With no endpoint, the visitor is handed to WhatsApp with their details prefilled,
-    // so no enquiry is silently lost.
+
+    // WhatsApp fallback setting retained.
     fallbackToWhatsApp: true,
+
     // Block the same phone number from re-submitting within this window (per browser session).
     duplicateWindowMinutes: 10,
+
     // Submissions faster than this after the page loads are treated as bots.
     minFillMs: 2500,
   },
