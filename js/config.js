@@ -20,8 +20,8 @@ window.SITE_CONFIG = {
     endpoint: 'https://njvghulxh3.execute-api.ap-southeast-2.amazonaws.com/lead',
     timeoutMs: 15000,
 
-    // WhatsApp fallback setting retained.
-    fallbackToWhatsApp: true,
+    // Form data goes only to the endpoint above, never to WhatsApp.
+    fallbackToWhatsApp: false,
 
     // Block the same phone number from re-submitting within this window (per browser session).
     duplicateWindowMinutes: 10,
