@@ -37,6 +37,8 @@
   .modal-dialog { border-radius: var(--radius-lg); max-width: 480px; }
   .modal-body { padding: 40px 36px 36px; }
   .contact-card, .hero-form-card { padding: 36px 32px; }
+  .hero-copy { padding: 36px 32px; }
+  .hero-media { height: calc(var(--header-h) + 52vw); max-height: min(60svh, 520px); }
   .section-head-split { grid-template-columns: 1fr auto; align-items: end; gap: 2rem; }
   .map-wrap { aspect-ratio: 16 / 10; }
 }
@@ -49,17 +51,53 @@
   .site-header.is-scrolled .brand-logo { width: 34px; }
   .header-cta { display: inline-flex; }
 
-  /* Hero: copy + form side by side */
-  .hero { min-height: 100vh; min-height: 100svh; justify-content: center; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr) 380px; align-items: end; gap: 48px; padding-top: calc(var(--header-h) + 64px); padding-bottom: 88px; }
-  .hero-img { object-position: 70% 40%; }
+  /* Hero: two equal cards pinned to the left and right edges along the bottom,
+     so the towers stay visible above and between them */
+  .hero { min-height: 100vh; min-height: 100svh; justify-content: flex-end; }
+  .hero-media { position: absolute; inset: 0; height: auto; max-height: none; }
+  .hero-grid {
+    margin-top: 0;
+    grid-template-columns: minmax(0, 390px) minmax(0, 390px); justify-content: space-between;
+    align-items: stretch; gap: 24px;
+    padding-top: calc(var(--header-h) + 20px); padding-bottom: 32px;
+  }
+  .hero-img { object-position: 50% 40%; }
+  /* The cards are opaque, so only the header band and the bottom edge need darkening */
   .hero-scrim {
     background:
-      linear-gradient(90deg, rgba(10, 19, 28, 0.88) 0%, rgba(10, 19, 28, 0.55) 45%, rgba(10, 19, 28, 0.1) 75%),
-      linear-gradient(to top, rgba(10, 19, 28, 0.7) 0%, rgba(10, 19, 28, 0) 40%),
-      linear-gradient(to bottom, rgba(10, 19, 28, 0.4) 0%, rgba(10, 19, 28, 0) 25%);
+      linear-gradient(to bottom, rgba(10, 19, 28, 0.6) 0%, rgba(10, 19, 28, 0) 22%),
+      linear-gradient(to top, rgba(10, 19, 28, 0.45) 0%, rgba(10, 19, 28, 0) 35%);
   }
   .hero-form-card { background: rgba(247, 244, 238, 0.96); backdrop-filter: blur(10px); }
+
+  /* Compact hero card: same width as the form card */
+  .hero-copy, .hero-form-card { padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; }
+  .hero-copy { max-width: none; }
+  .hero-copy .eyebrow, .hero-form-card .eyebrow { margin-bottom: .5rem; font-size: .7rem; letter-spacing: .16em; }
+  .hero-copy .hero-kicker { font-size: 1.05rem; margin-bottom: .15rem; }
+  .hero-copy .hero-title { font-size: 2.6rem; margin-bottom: .5rem; }
+  .hero-copy .hero-title-pre { font-size: .4em; margin-bottom: .25em; }
+  .hero-copy .hero-lede { font-size: .95rem; max-width: none; }
+  .hero-copy .hero-stats {
+    grid-template-columns: repeat(4, auto); justify-content: space-between; margin: .9rem 0;
+    padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .hero-copy .hero-stats li, .hero-copy .hero-stats li:nth-child(odd), .hero-copy .hero-stats li:nth-child(even) {
+    padding: 0 0 0 12px; border: 0; border-left: 1px solid var(--line);
+  }
+  .hero-copy .hero-stats li:first-child { padding-left: 0; border-left: 0; }
+  .hero-copy .hero-stats strong { font-size: 1.3rem; }
+  .hero-copy .hero-stats span { font-size: .62rem; letter-spacing: .12em; }
+  .hero-copy .hero-ctas { grid-template-columns: 1fr; gap: 8px; }
+  .hero-copy .hero-ctas .btn { min-height: 44px; padding-block: 10px; }
+
+  /* Hero form: name + mobile on one row, email below */
+  .hero-form-card .hero-form-title { font-size: 1.45rem; margin-bottom: .7rem; }
+  .hero-form-card .lead-form { gap: 12px; }
+  .hero-form-card .lf-grid { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .hero-form-card .field input { font-size: .95rem; min-height: 42px; }
+  .hero-form-card .lf-alt { font-size: .8rem; }
+  .hero-form-card .field[data-field="email"] { grid-column: 1 / -1; }
   .hero-scroll {
     display: block; position: absolute; left: 50%; bottom: 24px; width: 1px; height: 48px; overflow: hidden;
     background: var(--line-light); transform: translateX(-50%);
@@ -136,7 +174,8 @@
   .nav-mobile-foot { display: none; }
   .header-phone { display: inline-flex; }
 
-  .hero-grid { grid-template-columns: minmax(0, 1fr) 400px; gap: 80px; }
+  .hero-grid { grid-template-columns: minmax(0, 420px) minmax(0, 420px); }
+  .hero-copy, .hero-form-card { padding: 26px 32px; }
   .price-grid { gap: 24px; }
   .price-card { padding: 34px 30px; }
   .gallery-grid { grid-auto-rows: 230px; }
@@ -150,12 +189,16 @@
 
 /* Short, wide viewports (e.g. 1366×650 laptops): keep the hero compact */
 @media (min-width: 900px) and (max-height: 760px) {
-  .hero-grid { padding-top: calc(var(--header-h) + 32px); padding-bottom: 48px; }
-  .hero-stats { margin: 1.25rem 0; }
-  .hero-title { font-size: clamp(3rem, 1rem + 5vw, 5.25rem); }
-  .hero-form-card { padding: 24px 26px; }
-  .hero-form-card .hero-form-title { font-size: 1.5rem; margin-bottom: .9rem; }
-  .hero-form-card .lf-grid { gap: 10px; }
+  .hero-grid { padding-top: calc(var(--header-h) + 12px); padding-bottom: 16px; }
+  .hero-copy, .hero-form-card { padding-block: 20px; }
+  .hero-copy .hero-title { font-size: clamp(2.1rem, 6.5vh, 2.6rem); }
+  .hero-copy .hero-stats { margin: .7rem 0; padding: 8px 0; }
+  .hero-copy .hero-ctas .btn { min-height: 40px; padding-block: 8px; }
+  .hero-form-card .hero-form-title { font-size: 1.3rem; margin-bottom: .5rem; }
+  .hero-form-card .lead-form { gap: 10px; }
+  .hero-form-card .lf-grid { gap: 4px 16px; }
+  .hero-form-card .field input { min-height: 38px; }
+  .hero-scroll { display: none; }
 }
 
 /* ---------- Reduced motion ---------- */
