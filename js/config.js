@@ -20,6 +20,9 @@ window.SITE_CONFIG = {
     endpoint: 'https://njvghulxh3.execute-api.ap-southeast-2.amazonaws.com/lead',
     timeoutMs: 15000,
 
+    // After a successful submission, send the visitor to this page. Set to '' to show the inline message instead.
+    thankYouUrl: 'thank-you.html',
+
     // Form data goes only to the endpoint above, never to WhatsApp.
     fallbackToWhatsApp: false,
 

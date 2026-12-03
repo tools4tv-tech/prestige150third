@@ -4,7 +4,7 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'dist');
-const include = ['index.html', 'robots.txt', 'sitemap.xml', 'css', 'js', 'assets'];
+const include = ['index.html', 'thank-you.html', 'privacy-policy.html', 'terms-and-conditions.html', 'robots.txt', 'sitemap.xml', 'css', 'js', 'assets'];
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });

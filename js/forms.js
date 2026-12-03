@@ -259,12 +259,22 @@
     submitLead(payload)
       .then(function () {
         store('ps150_last_lead', { phone: data.phone, at: Date.now() });
+        window.track('lead_submit_success', {
+          source: payload.source, cta: payload.cta, configuration: payload.configuration, enquiry_type: payload.enquiry_type,
+        });
+
+        // Redirect to the dedicated thank-you page. Details travel via sessionStorage, not the URL.
+        if (LEAD.thankYouUrl) {
+          store('ps150_thankyou', { name: data.name, phone: data.phone, source: payload.source, cta: payload.cta });
+          showStatus(form, 'Thank you! Redirecting…');
+          // Short delay lets analytics tags (GTM / gtag / pixel) send the success event first.
+          setTimeout(function () { window.location.href = LEAD.thankYouUrl; }, 400);
+          return;
+        }
+
         showSuccess(container, {
           title: 'Thank you, ' + firstName(data.name),
           text: 'Your request has been received. A property expert will call you on ' + data.phone + ' shortly.',
-        });
-        window.track('lead_submit_success', {
-          source: payload.source, cta: payload.cta, configuration: payload.configuration, enquiry_type: payload.enquiry_type,
         });
       })
       .catch(function (err) {
