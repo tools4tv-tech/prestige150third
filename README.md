@@ -47,7 +47,7 @@ While `lead.endpoint` is empty, a submitted form opens WhatsApp with the visitor
 2. In Netlify → Site settings → Environment variables, add:
    - `CRM_ENDPOINT`: your CRM's lead-create URL
    - `CRM_API_KEY`: secret token (sent as `Authorization: Bearer …`)
-   - `ALLOWED_ORIGIN`: `https://prestigeprojectnoida.com`
+   - `ALLOWED_ORIGIN`: `https://prestigeproject150.com`
 3. Edit `toCrmPayload()` in `netlify/functions/lead.js` to match your CRM's field names.
 4. Set `lead.endpoint: '/.netlify/functions/lead'` in `js/config.js`.
 5. Submit a test enquiry and confirm it appears in the CRM.

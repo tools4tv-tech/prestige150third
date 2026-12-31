@@ -6,7 +6,7 @@
  *
  *   CRM_ENDPOINT   full URL of the CRM's lead-create API   (required)
  *   CRM_API_KEY    secret token, sent as a Bearer header    (optional)
- *   ALLOWED_ORIGIN e.g. https://prestigeprojectnoida.com    (recommended)
+ *   ALLOWED_ORIGIN e.g. https://prestigeproject150.com    (recommended)
  *
  * Then set SITE_CONFIG.lead.endpoint = '/.netlify/functions/lead' in js/config.js.
  * Adapt `toCrmPayload` to the field names your CRM expects.

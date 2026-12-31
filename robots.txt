@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /.netlify/
 
-Sitemap: https://prestigeprojectnoida.com/sitemap.xml
+Sitemap: https://prestigeproject150.com/sitemap.xml
