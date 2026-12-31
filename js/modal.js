@@ -79,7 +79,8 @@
     );
   }
 
-  function open(trigger) {
+  function open(trigger, isAuto) {
+    markPopupSeen();
     var type = trigger.dataset.cta in CTA_COPY ? trigger.dataset.cta : 'enquire';
     var copy = CTA_COPY[type];
     var enquiry = trigger.dataset.enquiry || copy.enquiry;
@@ -110,10 +111,11 @@
 
     var first = mountEl.querySelector('input:not([type="hidden"]):not([tabindex="-1"])');
     // Avoid popping the keyboard over the title on small phones
-    var target = window.matchMedia('(min-width: 640px)').matches && first ? first : titleEl;
+    // or starting the form (lead_form_start) for a visitor who did not ask for it.
+    var target = !isAuto && window.matchMedia('(min-width: 640px)').matches && first ? first : titleEl;
     setTimeout(function () { target.focus({ preventScroll: true }); }, 60);
 
-    window.track('cta_click', { cta: type, source: source, configuration: config });
+    if (!isAuto) window.track('cta_click', { cta: type, source: source, configuration: config });
     window.track('modal_open', { cta: type, source: source });
   }
 
@@ -136,6 +138,38 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
+  /* ---------------- Timed pop-up ---------------- */
+  var POPUP_KEY = 'ps150_popup_seen';
+  var popupSeen = false;
+
+  function markPopupSeen() {
+    popupSeen = true;
+    try { sessionStorage.setItem(POPUP_KEY, '1'); } catch (e) { /* ignore */ }
+  }
+
+  function popupNotNeeded() {
+    if (popupSeen) return true;
+    try { return !!(sessionStorage.getItem(POPUP_KEY) || sessionStorage.getItem('ps150_last_lead')); }
+    catch (e) { return false; }
+  }
+
+  // Never interrupt an open menu/lightbox, a hidden tab, or someone already filling in a form.
+  function visitorIsBusy() {
+    if (document.hidden || document.body.classList.contains('is-locked')) return true;
+    var active = document.activeElement;
+    if (active && active.closest('.lead-form')) return true;
+    return Array.prototype.some.call(
+      document.querySelectorAll('.lead-form [name="name"], .lead-form [name="phone"], .lead-form [name="email"]'),
+      function (el) { return el.value.trim() !== ''; }
+    );
+  }
+
+  function tryAutoPopup() {
+    if (popupNotNeeded()) return;
+    if (visitorIsBusy()) { setTimeout(tryAutoPopup, 2000); return; }
+    open({ dataset: { cta: 'enquire', source: 'auto-popup' } }, true);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     modal = document.getElementById('enquiry-modal');
     if (!modal) return;
@@ -156,6 +190,9 @@
     modal.addEventListener('click', function (e) {
       if (e.target.closest('[data-modal-close]')) close();
     });
+
+    var popup = (window.SITE_CONFIG || {}).autoPopup || {};
+    if (popup.enabled) setTimeout(tryAutoPopup, popup.delayMs);
   });
 
   window.EnquiryModal = { open: open, close: close };

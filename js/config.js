@@ -33,6 +33,13 @@ window.SITE_CONFIG = {
     minFillMs: 2500,
   },
 
+  // Enquiry pop-up that opens by itself, once per browser session.
+  // Uses the same form, endpoint and thank-you page as every other enquiry button.
+  autoPopup: {
+    enabled: true,
+    delayMs: 5000,
+  },
+
   analytics: {
     // true = log every tracked event to the console (for QA).
     debug: false,
