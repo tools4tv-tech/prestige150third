@@ -58,7 +58,7 @@ On another host (Vercel, a PHP or Node server), port the same function. The brow
 
 ## Analytics hooks
 
-`window.track(event, data)` pushes to `dataLayer` (GTM) and calls `gtag`/`fbq` when present. To use it, add your GTM snippet to `<head>`. Events:
+`window.track(event, data)` pushes to `dataLayer` (GTM) and calls `gtag`/`fbq` when present. The GTM container (`GTM-TTTBGPSC`) is installed on every page; add the same snippet to any new page. Events:
 `cta_click`, `modal_open`, `lead_form_start`, `lead_validation_error`, `lead_submit_attempt`,
 `lead_submit_success`, `lead_submit_error`, `lead_whatsapp_handoff`, `lead_duplicate_blocked`,
 `call_click`, `whatsapp_click`, `directions_click`, `gallery_filter`, `lightbox_open`, `faq_open`, `location_tab`.
