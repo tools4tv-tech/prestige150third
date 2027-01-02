@@ -92,7 +92,6 @@ Floor plans are locked on purpose. Only blurred files are published, so the shar
 
 ## Still to do before launch
 
-- Project RERA number (add it to the footer and FAQ once it is issued)
 - Possession date (not stated in any source)
 - Official brochure PDF (brochure CTA currently collects a lead)
 - Master plan and unit-wise floor plans
